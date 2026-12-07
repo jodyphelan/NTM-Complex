@@ -25,3 +25,23 @@ plot(mycobacterium_tree, type = "fan", show.tip.label = FALSE)
 # write the Mycobacterium tree to a new file
 write.tree(mycobacterium_tree, file = file.path("processed_data", "mycobacterium_tree.nwk"))
 
+# create filtered dataset with species removed starting with Mycobacterium sp followed by a number
+named_gtdb_data <- gtdb_data %>%
+	filter(!grepl("^Mycobacterium sp[0-9]+", species)) %>%
+    filter(!grepl("_[ABCD]$", species))
+
+
+# get the node numbers for the tips that correspond to the Mycobacterium accessions
+named_nodes_to_keep <- raw_tree$tip.label %in% named_gtdb_data$accession %>% which()
+
+# subset the tree to only include the Mycobacterium tips
+named_mycobacterium_tree <- drop.tip(raw_tree, raw_tree$tip.label[-named_nodes_to_keep])
+
+
+# Check tree structure without plotting tips
+plot(named_mycobacterium_tree, type = "fan", show.tip.label = FALSE)
+
+
+# write the Mycobacterium tree to a new file
+
+write.tree(named_mycobacterium_tree, file = file.path("processed_data", "named_mycobacterium_tree.nwk"))

@@ -29,6 +29,17 @@ get_first_and_last_nodes_in_range <- function(tree, leaf_names) {
     return(c(first_node,  last_node))
 }
 
+get_first_and_last_nodes_leaf_list <- function(leaf_list_file, leaf_names) {
+    # leaf_names<-complex_to_accession_list[["M. fortuitum complex"]]
+    # leaf_list_file<-"/Users/ipmbjphe/temp/ntm-complex/input_data/itol_leaf_order.txt"    
+    leaf_list <- read.table(leaf_list_file,header=F)$V1
+
+    subset_leaf_list<-leaf_list[leaf_list %in% leaf_names]
+    first_node<- subset_leaf_list[1]
+    last_node<- subset_leaf_list[length(subset_leaf_list)]
+    return (c(first_node, last_node))
+}
+
 range_template <- r"(
 DATASET_RANGE
 SEPARATOR COMMA
